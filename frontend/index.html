@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Roster — Student Management API</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="page">
+  <div class="margin-rule"></div>
+
+  <div class="content">
+
+    <header class="masthead">
+      <div class="masthead-text">
+        <p class="eyebrow">Student Management API</p>
+        <h1>Student Roster</h1>
+      </div>
+      <div class="stamp" id="countStamp">
+        <span id="studentCount">0</span>
+        <small>enrolled</small>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <input type="search" id="searchInput" placeholder="Search by name or email…" aria-label="Search students">
+      <button id="addBtn" class="btn btn-primary">+ Add student</button>
+    </div>
+
+    <div id="apiError" class="banner banner-error" hidden></div>
+    <div id="apiOffline" class="banner banner-warn" hidden>
+      Can't reach the API. Is it running at <code id="apiUrlLabel"></code>?
+    </div>
+
+    <div class="table-wrap">
+      <table id="rosterTable">
+        <thead>
+          <tr>
+            <th class="col-num">#</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th class="col-age">Age</th>
+            <th class="col-actions"></th>
+          </tr>
+        </thead>
+        <tbody id="rosterBody">
+          <!-- rows injected by JS -->
+        </tbody>
+      </table>
+
+      <div id="emptyState" class="empty-state" hidden>
+        <p>No students yet.</p>
+        <button class="btn btn-primary" id="emptyAddBtn">+ Add your first student</button>
+      </div>
+
+      <div id="loadingState" class="loading-state">
+        <p>Loading roster…</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Add / Edit index card -->
+<div id="overlay" class="overlay" hidden>
+  <div class="index-card" role="dialog" aria-modal="true" aria-labelledby="cardTitle">
+    <div class="card-tab"></div>
+    <h2 id="cardTitle">New student</h2>
+    <form id="studentForm" novalidate>
+      <input type="hidden" id="studentId">
+
+      <label for="firstName">First name</label>
+      <input type="text" id="firstName" required maxlength="50">
+
+      <label for="lastName">Last name</label>
+      <input type="text" id="lastName" required maxlength="50">
+
+      <label for="email">Email</label>
+      <input type="email" id="email" required maxlength="120">
+
+      <label for="age">Age <span class="optional">(optional)</span></label>
+      <input type="number" id="age" min="0" max="120">
+
+      <p id="formError" class="form-error" hidden></p>
+
+      <div class="card-actions">
+        <button type="button" id="cancelBtn" class="btn btn-ghost">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="saveBtn">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Delete confirmation -->
+<div id="confirmOverlay" class="overlay" hidden>
+  <div class="index-card index-card-small" role="alertdialog" aria-modal="true">
+    <div class="card-tab card-tab-red"></div>
+    <h2>Remove student?</h2>
+    <p id="confirmText" class="confirm-text"></p>
+    <div class="card-actions">
+      <button type="button" id="confirmCancelBtn" class="btn btn-ghost">Cancel</button>
+      <button type="button" id="confirmDeleteBtn" class="btn btn-danger">Remove</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
